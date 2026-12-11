@@ -48,7 +48,7 @@ export function ArtistaRedes({ urlRedes, centered = false }: ArtistaRedesProps) 
 
   return (
     <div
-      className={`flex h-full flex-col justify-between rounded-2xl border border-offwhite/75 bg-black/40 p-8 shadow-sm lg:col-span-6 ${centered ? "lg:col-start-4" : ""}`}
+      className={`flex h-full flex-col justify-between border border-offwhite/75 bg-black/40 p-8 shadow-sm lg:col-span-6 ${centered ? "lg:col-start-4" : ""}`}
     >
       <div>
         <span className="eyebrow font-bold uppercase tracking-wider text-gold">

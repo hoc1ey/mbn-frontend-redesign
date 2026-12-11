@@ -28,7 +28,7 @@ export function FileUploadCampo({
       <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-slate-ink/75">
         {label} <span className="text-[#f51e45]">*</span>
       </label>
-      <div className="flex items-center gap-3 rounded-xl border border-slate-ink/15 bg-white p-2">
+      <div className="flex items-center gap-3 border border-slate-ink/15 bg-white p-2">
         <input
           ref={inputRef}
           id={id}
@@ -44,7 +44,7 @@ export function FileUploadCampo({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="cursor-pointer rounded-lg bg-[#f51e45] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#d91236]"
+          className="cursor-pointer bg-[#f51e45] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#d91236]"
         >
           Seleccionar archivo
         </button>

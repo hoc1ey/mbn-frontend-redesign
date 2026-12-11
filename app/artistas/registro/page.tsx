@@ -73,7 +73,7 @@ export default function ArtistasRegistroPage() {
       <main className="mx-auto w-full max-w-[1000px] px-5 pb-20 pt-28 md:px-10 md:pt-15">
         <div className="text-center">
           <h1
-            className="text-4xl tracking-tight text-slate-ink sm:text-5xl md:text-6xl font-lato"
+            className="text-4xl tracking-tight text-slate-ink sm:text-5xl md:text-6xl font-lato font-semibold"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             Registro de <span className="text-[#f51e45]">artistas</span>

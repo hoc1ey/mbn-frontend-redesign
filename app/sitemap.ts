@@ -12,6 +12,7 @@ const STATIC_ROUTES = [
   "/artistas-nacionales",
   "/artistas-internacionales",
   "/artistas/registro",
+  "/medios/registro",
   "/servicios",
   "/radio",
   "/quienes-somos",

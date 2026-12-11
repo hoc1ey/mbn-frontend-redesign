@@ -10,7 +10,9 @@ interface UseStreamReturn {
   isLoading: boolean;
   hasError: boolean;
   isPlayable: boolean;
+  isMuted: boolean;
   togglePlay: () => void;
+  toggleMute: () => void;
 }
 
 export function useStream(streamUrl?: string): UseStreamReturn {
@@ -18,6 +20,7 @@ export function useStream(streamUrl?: string): UseStreamReturn {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   const ensureAudio = useCallback(() => {
     if (audioRef.current) return audioRef.current;
@@ -74,5 +77,20 @@ export function useStream(streamUrl?: string): UseStreamReturn {
       });
   }, [ensureAudio, isPlaying, streamUrl]);
 
-  return { isPlaying, isLoading, hasError, isPlayable: Boolean(streamUrl), togglePlay };
+  const toggleMute = useCallback(() => {
+    const audio = ensureAudio();
+    const nextMuted = !audio.muted;
+    audio.muted = nextMuted;
+    setIsMuted(nextMuted);
+  }, [ensureAudio]);
+
+  return {
+    isPlaying,
+    isLoading,
+    hasError,
+    isPlayable: Boolean(streamUrl),
+    isMuted,
+    togglePlay,
+    toggleMute,
+  };
 }

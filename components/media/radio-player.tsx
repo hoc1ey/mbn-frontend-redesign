@@ -2,15 +2,12 @@
 
 import { LuPause, LuPlay } from "react-icons/lu";
 
-type RadioPlayerVariant = "round" | "compact";
-
 interface RadioPlayerProps {
   isPlaying: boolean;
   isLoading: boolean;
   hasError: boolean;
   isPlayable: boolean;
   onToggle: () => void;
-  variant?: RadioPlayerVariant;
 }
 
 const COMPACT_CLASSES =
@@ -22,34 +19,8 @@ export function RadioPlayer({
   hasError,
   isPlayable,
   onToggle,
-  variant = "round",
 }: RadioPlayerProps) {
   const areIconsShown = !isPlayable || !isLoading;
-
-  if (variant === "round") {
-    return (
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-label={isPlaying ? "Pausar señal en vivo" : "Escuchar señal en vivo"}
-        disabled={!isPlayable}
-        className="flex size-16 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f51e45] text-white shadow-md transition-transform hover:scale-105 hover:bg-crimson disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {areIconsShown ? (
-          isPlaying ? (
-            <LuPause className="size-7 fill-current" />
-          ) : (
-            <LuPlay className="ml-1 size-7 fill-current" />
-          )
-        ) : (
-          <span
-            aria-hidden="true"
-            className="size-6 animate-spin rounded-full border-2 border-white/40 border-t-white"
-          />
-        )}
-      </button>
-    );
-  }
 
   if (!isPlayable) {
     return (

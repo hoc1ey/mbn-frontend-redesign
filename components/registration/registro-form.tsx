@@ -13,7 +13,7 @@ import { FileUploadCampo } from "./file-upload-campo";
 import { RegistroExito } from "./registro-exito";
 
 const INPUT_CLASSES =
-  "w-full rounded-xl border border-slate-ink/15 bg-white px-4 py-3 text-sm text-slate-ink placeholder:text-slate-ink/35 focus:border-[#f51e45] focus:outline-none transition-colors";
+  "w-full border border-slate-ink/15 bg-white px-4 py-3 text-sm text-slate-ink placeholder:text-slate-ink/35 focus:border-[#f51e45] focus:outline-none transition-colors";
 
 const LABEL_CLASSES = "mb-1.5 block text-xs font-semibold text-slate-ink/75";
 
@@ -226,20 +226,33 @@ export function RegistroForm() {
           </div>
 
           <div>
-            <label htmlFor="youtube" className={LABEL_CLASSES}>
-              YouTube
+            <label htmlFor="youtube_canal" className={LABEL_CLASSES}>
+              Canal de YouTube
             </label>
             <input
-              id="youtube"
+              id="youtube_canal"
               type="url"
               placeholder="https://youtube.com/..."
-              {...register("youtube")}
+              {...register("youtube_canal")}
               className={INPUT_CLASSES}
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+          <div>
+            <label htmlFor="youtube_video" className={LABEL_CLASSES}>
+              Video de YouTube
+            </label>
+            <input
+              id="youtube_video"
+              type="url"
+              placeholder="https://youtube.com/..."
+              {...register("youtube_video")}
+              className={INPUT_CLASSES}
+            />
+          </div>
           <div>
             <label htmlFor="facebook" className={LABEL_CLASSES}>
               Facebook
@@ -253,6 +266,9 @@ export function RegistroForm() {
             />
           </div>
 
+
+        </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="instagram" className={LABEL_CLASSES}>
               Instagram
@@ -265,19 +281,19 @@ export function RegistroForm() {
               className={INPUT_CLASSES}
             />
           </div>
-        </div>
 
-        <div className="sm:pr-2.5 sm:w-1/2">
-          <label htmlFor="tiktok" className={LABEL_CLASSES}>
-            TikTok
-          </label>
-          <input
-            id="tiktok"
-            type="text"
-            placeholder="https://tiktok.com/@..."
-            {...register("tiktok")}
-            className={INPUT_CLASSES}
-          />
+          <div>
+            <label htmlFor="tiktok" className={LABEL_CLASSES}>
+              TikTok
+            </label>
+            <input
+              id="tiktok"
+              type="text"
+              placeholder="https://tiktok.com/@..."
+              {...register("tiktok")}
+              className={INPUT_CLASSES}
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-5 pt-2 sm:grid-cols-2">

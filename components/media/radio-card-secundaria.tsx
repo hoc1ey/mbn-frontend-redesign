@@ -52,7 +52,6 @@ export function RadioCardSecundaria({ station }: { station: RadioStation }) {
               hasError={hasError}
               isPlayable={isPlayable}
               onToggle={togglePlay}
-              variant="compact"
             />
           )}
         </div>

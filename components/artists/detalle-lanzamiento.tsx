@@ -1,8 +1,8 @@
 import Image from "next/image";
 
 import { ArtistaBiografia } from "@/components/artists/artista-biografia";
-import { ArtistaPlayerAudio } from "@/components/artists/artista-player-audio";
 import { ArtistaRedes } from "@/components/artists/artista-redes";
+import { SongPlayer } from "@/components/common/song-player";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -33,9 +33,12 @@ export function DetalleLanzamiento({ artist }: DetalleLanzamientoProps) {
     image: artist.foto_perfil,
     genre: artist.genero,
     url: canonicalUrl,
-    "sameAs": [artist.url_spotify, artist.url_youtube, artist.url_redes_sociales.instagram].filter(
-      (url): url is string => Boolean(url),
-    ),
+    "sameAs": [
+      artist.url_spotify,
+      artist.url_youtube_video,
+      artist.url_redes_sociales.instagram,
+      artist.url_redes_sociales.youtube,
+    ].filter((url): url is string => Boolean(url)),
   };
 
   const musicRecordingJsonLd = {
@@ -74,7 +77,7 @@ export function DetalleLanzamiento({ artist }: DetalleLanzamientoProps) {
           <div className="order-2 lg:order-1 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <div
               data-artist-cover
-              className="overflow-hidden rounded-2xl border border-offwhite/10 bg-black/40 p-2 shadow-md"
+              className="overflow-hidden border border-offwhite/10 bg-black/40 p-2 shadow-md"
             >
               <Image
                 src={artist.foto_perfil}
@@ -82,7 +85,7 @@ export function DetalleLanzamiento({ artist }: DetalleLanzamientoProps) {
                 width={768}
                 height={768}
                 priority
-                className="aspect-square w-full rounded-xl object-cover"
+                className="aspect-square w-full object-cover"
               />
             </div>
           </div>
@@ -122,10 +125,10 @@ export function DetalleLanzamiento({ artist }: DetalleLanzamientoProps) {
                 : "lg:col-span-6 lg:col-start-4"
             }
           >
-            <ArtistaPlayerAudio
+            <SongPlayer
               image={artist.foto_perfil}
-              nombre={artist.nombre}
-              cancion={artist.cancion}
+              songName={artist.cancion}
+              artistName={artist.nombre}
               audioUrl={artist.audio_preview}
             />
           </div>
@@ -154,7 +157,6 @@ export function DetalleLanzamiento({ artist }: DetalleLanzamientoProps) {
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
                 title={`Spotify de ${artist.nombre}`}
-                className="rounded-2xl"
               />
             </div>
           )}

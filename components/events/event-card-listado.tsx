@@ -12,7 +12,7 @@ interface EventCardListadoProps {
 
 export function EventCardListado({ event, itemNumber, isReversed }: EventCardListadoProps) {
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-slate-ink/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl md:grid md:grid-cols-2 md:h-80 font-lato">
+    <article className="group relative overflow-hidden border border-slate-ink/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl md:grid md:grid-cols-2 md:h-80 font-lato">
       <div
         className={`relative h-60 w-full overflow-hidden md:h-full ${
           isReversed ? "md:order-2" : "md:order-1"

@@ -13,7 +13,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
   const itemNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-slate-ink/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl md:grid md:h-80 md:grid-cols-2">
+    <article className="group relative overflow-hidden border border-slate-ink/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl md:grid md:h-80 md:grid-cols-2">
       <div
         className={`relative h-60 w-full overflow-hidden md:h-full ${
           isReversed ? "md:order-2" : "md:order-1"

@@ -1,31 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { LuActivity, LuRadio } from "react-icons/lu";
+import { LuRadio } from "react-icons/lu";
 
-import { RadioPlayer } from "@/components/media/radio-player";
-import { useStream } from "@/hooks/media/hook-use-stream";
+import { RadioLivePlayer } from "@/components/media/radio-live-player";
 import type { RadioStation } from "@/interfaces/radio/interface-radio-station";
 
-const EQUALIZER_BARS = 24;
-
-function barHeight(index: number, isPlaying: boolean) {
-  return isPlaying ? 20 + ((index * 37) % 80) : 20;
-}
-
 export function RadioLiveCard({ station }: { station: RadioStation }) {
-  const { isPlaying, isLoading, hasError, isPlayable, togglePlay } = useStream(
-    station.streamUrl,
-  );
-
-  const statusText = hasError
-    ? "Señal no disponible"
-    : isLoading
-      ? "Conectando..."
-      : isPlaying
-        ? "Transmitiendo..."
-        : "Listo para sintonizar";
-
   return (
     <div className="group flex h-full flex-col justify-between rounded-2xl border border-offwhite/10 bg-black/40 p-6 shadow-sm transition-all duration-300 hover:border-[#f51e45] hover:shadow-[0_8px_30px_rgb(245,30,69,0.15)] md:p-8">
       <div>
@@ -64,42 +45,8 @@ export function RadioLiveCard({ station }: { station: RadioStation }) {
         </p>
       </div>
 
-      <div className="mt-8 flex flex-col items-center gap-5 border-t border-offwhite/10 pt-6 sm:flex-row">
-        <RadioPlayer
-          isPlaying={isPlaying}
-          isLoading={isLoading}
-          hasError={hasError}
-          isPlayable={isPlayable}
-          onToggle={togglePlay}
-          variant="round"
-        />
-
-        <div className="flex w-full flex-1 flex-col">
-          <div className="flex items-center justify-between">
-            <span className="font-lato text-xs font-bold uppercase tracking-widest text-offwhite/90">
-              {statusText}
-            </span>
-            {isPlaying && (
-              <LuActivity className="size-5 animate-pulse text-[#f51e45]" />
-            )}
-          </div>
-
-          <div className="mt-3 flex h-5 items-end gap-1 overflow-hidden">
-            {Array.from({ length: EQUALIZER_BARS }).map((_, index) => (
-              <div
-                key={index}
-                className={`w-full rounded-t-sm ${
-                  isPlaying ? "animate-pulse bg-[#f51e45]/70" : "bg-offwhite/20"
-                }`}
-                style={{
-                  height: `${barHeight(index, isPlaying)}%`,
-                  animationDelay: `${(index % 10) * 0.12}s`,
-                  transition: "height 0.2s ease",
-                }}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="mt-8 border-t border-offwhite/10 pt-6">
+        <RadioLivePlayer streamUrl={station.streamUrl} title={station.name} />
       </div>
     </div>
   );

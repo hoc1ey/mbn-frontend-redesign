@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { LuHeadphones, LuMapPin, LuTag } from "react-icons/lu";
 
-import { BookingPlayerMini } from "@/components/booking/booking-player-mini";
 import { CtaWhatsapp } from "@/components/booking/cta-whatsapp";
+import { SongPlayer } from "@/components/common/song-player";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -75,14 +75,14 @@ export function DetalleBooking({ booking }: DetalleBookingProps) {
         {/* Fila 1: Imagen + Datos y Reproductores */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-offwhite/10 bg-black/40 p-2 shadow-md">
+            <div className="overflow-hidden border border-offwhite/10 bg-black/40 p-2 shadow-md">
               <Image
                 src={booking.foto_perfil}
                 alt={`Foto de perfil de ${booking.nombre}, artista de booking de MBN`}
                 width={768}
                 height={768}
                 priority
-                className="aspect-square w-full rounded-xl object-cover"
+                className="aspect-square w-full object-cover"
               />
             </div>
           </div>
@@ -120,11 +120,13 @@ export function DetalleBooking({ booking }: DetalleBookingProps) {
             </div>
 
             {tracks.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-8 grid grid-cols-1 gap-8">
                 {tracks.map((track) => (
-                  <BookingPlayerMini
+                  <SongPlayer
                     key={track.audioUrl}
-                    title={track.title}
+                    image={booking.foto_perfil}
+                    songName={track.title}
+                    artistName={booking.nombre}
                     audioUrl={track.audioUrl}
                   />
                 ))}
@@ -138,7 +140,7 @@ export function DetalleBooking({ booking }: DetalleBookingProps) {
         </section>
 
         {/* Fila 2: Biografía */}
-        <section className="mt-14 rounded-2xl border border-offwhite/10 bg-black/40 p-8 shadow-xs font-lato md:p-10">
+        <section className="mt-14 border border-offwhite/10 bg-black/40 p-8 shadow-xs font-lato md:p-10">
           <span className="eyebrow text-xs font-bold uppercase tracking-widest text-gold">
             Perfil del Artista
           </span>

@@ -10,7 +10,8 @@ export interface RegistroArtistasFormValues {
   telefono: string;
   correo: string;
   spotify: string;
-  youtube: string;
+  youtube_canal: string;
+  youtube_video: string;
   facebook: string;
   instagram: string;
   tiktok: string;

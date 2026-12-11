@@ -10,7 +10,7 @@ interface ArtistCardMiniProps {
 export function ArtistCardMini({ artist }: ArtistCardMiniProps) {
   return (
     <Link
-      href={`/lanzamientos/${artist.slug}`}
+      href={`/artistas-${artist.tipo}es/${artist.slug}`}
       aria-label={`Ver lanzamiento de ${artist.nombre}`}
       className="group relative flex aspect-square w-[48vw] shrink-0 cursor-pointer overflow-hidden rounded-sm sm:w-[32vw] md:w-[24vw] lg:w-[16.4vw]"
     >

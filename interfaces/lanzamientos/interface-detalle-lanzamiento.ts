@@ -9,7 +9,7 @@ export interface LanzamientoDetalle {
   descripcion_cancion: string;
   seo_descripcion: string;
   url_spotify: string;
-  url_youtube: string;
+  url_youtube_video: string;
   url_redes_sociales: Record<string, string>;
   genero: string;
   estreno: string;

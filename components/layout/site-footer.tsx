@@ -50,10 +50,10 @@ function FooterLink({ link }: { link: NavLink }) {
 export function SiteFooter() {
   return (
     <footer id="contacto" className="bg-obsidian scroll-mt-20">
-      <div className="border-b border-offwhite/10 bg-surface-dark/60">
-        <div className="mx-auto flex max-w-[1400px] flex-col md:flex-row">
-          <div className="h-px w-full bg-offwhite/10 md:h-auto md:w-px" />
+      <div className="flex flex-col md:flex-row border-b border-offwhite/10 bg-surface-dark/60">
 
+        <div className="mx-auto flex w-full md:w-1/2 flex-col md:flex-row">
+          <div className="flex justify-between h-px w-full bg-offwhite/10 md:h-auto md:w-px" />
           <div className="flex flex-1 flex-col items-center justify-between gap-4 p-8 md:flex-row md:px-10">
             <div>
               <p className="text-lg font-bold text-offwhite md:text-xl uppercase tracking-wide font-lato">
@@ -72,6 +72,27 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        <div className="mx-auto flex w-full md:w-1/2 flex-col md:flex-row">
+          <div className="flex justify-between h-px w-full max-w-350 bg-offwhite/10 md:h-auto md:w-px" />
+          <div className="flex flex-1 flex-col items-center justify-between gap-4 p-8 md:flex-row md:px-10">
+            <div>
+              <p className="text-lg font-bold text-offwhite md:text-xl uppercase tracking-wide font-lato">
+                Registro de Medios
+              </p>
+              <p className="mt-1 text-sm text-offwhite/80">
+                Regístrate para formar parte del equipo de difusión y cobertura de MBN.
+              </p>
+            </div>
+            <Link
+              href="/medios/registro"
+              className="eyebrow flex w-full md:w-auto items-center justify-center gap-2 rounded-sm bg-[#f51e45] px-6 py-3 text-white transition-colors hover:bg-crimson cursor-pointer"
+            >
+              Únete ahora
+              <LuArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+
       </div>
 
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 md:grid-cols-4 md:px-10">

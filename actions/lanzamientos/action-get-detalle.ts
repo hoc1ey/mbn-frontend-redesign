@@ -21,7 +21,7 @@ interface ApiLanzamientoDetalle {
   descripcion_cancion?: string;
   seo_descripcion?: string;
   url_spotify?: string | null;
-  url_youtube?: string | null;
+  url_youtube_video?: string | null;
   url_redes_sociales?: Record<string, unknown> | null;
   genero?: string;
   estreno?: string | null;
@@ -45,12 +45,17 @@ function toRedes(
     return {};
   }
 
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      (entry): entry is [string, string] =>
-        typeof entry[1] === "string" && entry[1].trim().length > 0,
-    ),
-  );
+  const redes: Record<string, string> = {};
+
+  for (const [key, url] of Object.entries(value)) {
+    if (typeof url !== "string" || url.trim().length === 0) {
+      continue;
+    }
+
+    redes[key === "youtube_canal" ? "youtube" : key] = url;
+  }
+
+  return redes;
 }
 
 async function fetchDetalle(
@@ -72,7 +77,8 @@ async function fetchDetalle(
   }
 
   const tipo = toTipo(data.tipo);
-  const urlYoutube = typeof data.url_youtube === "string" ? data.url_youtube : "";
+  const urlYoutube =
+    typeof data.url_youtube_video === "string" ? data.url_youtube_video : "";
   const urlSpotify = typeof data.url_spotify === "string" ? data.url_spotify : "";
   const slug = String(data.slug);
 
@@ -93,7 +99,7 @@ async function fetchDetalle(
     descripcion_cancion: String(data.descripcion_cancion ?? ""),
     seo_descripcion: String(data.seo_descripcion ?? ""),
     url_spotify: urlSpotify,
-    url_youtube: urlYoutube,
+    url_youtube_video: urlYoutube,
     url_redes_sociales: toRedes(data.url_redes_sociales),
     genero: String(data.genero ?? ""),
     estreno: String(data.estreno ?? data.anio ?? ""),

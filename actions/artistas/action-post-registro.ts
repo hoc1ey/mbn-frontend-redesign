@@ -14,7 +14,8 @@ function buildRedesPayload(values: RegistroArtistasFormValues): string | null {
   const redes: Record<string, string> = {};
 
   if (values.spotify) redes.spotify = values.spotify;
-  if (values.youtube) redes.youtube = values.youtube;
+  if (values.youtube_canal) redes.youtube_canal = values.youtube_canal;
+  if (values.youtube_video) redes.youtube_video = values.youtube_video;
   if (values.facebook) redes.facebook = values.facebook;
   if (values.instagram) redes.instagram = values.instagram;
   if (values.tiktok) redes.tiktok = values.tiktok;
