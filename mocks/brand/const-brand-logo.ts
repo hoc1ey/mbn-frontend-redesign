@@ -6,7 +6,7 @@ interface BrandLogo {
 }
 
 export const BRAND_LOGO: BrandLogo = {
-  src: "/assets/mbn-hero-logo.png",
+  src: "/assets/new-logo.jpeg",
   alt: "Mis Bandas Nacionales Ecuador",
   width: 4725,
   height: 5694,
