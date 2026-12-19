@@ -16,6 +16,7 @@ const MAX_TAG_LENGTH = 256;
 interface RevalidatePayload {
   tags?: unknown;
   tag?: unknown;
+  secret?: unknown;
 }
 
 type AuthStatus = "ok" | "missing-secret" | "unauthorized";
@@ -27,20 +28,32 @@ type AuthStatus = "ok" | "missing-secret" | "unauthorized";
  *   Header: x-revalidate-secret: <REVALIDATION_SECRET>
  *   Body:   { "tags": ["lanzamientos", "noticias"] }
  *
+ * The secret is also accepted as `Authorization: Bearer <secret>` or as
+ * `{ "secret": "<secret>", "tag": "..." }` in the JSON body.
+ *
  * GET /api/revalidate?tags=lanzamientos,noticias
  *   Same secret header. Without tags it returns the tag registry.
  */
 export async function POST(request: NextRequest) {
-  const auth = authorize(request);
+  let payload: RevalidatePayload = {};
+  let parsed = true;
+
+  try {
+    const body: unknown = await request.json();
+
+    if (body && typeof body === "object") {
+      payload = body as RevalidatePayload;
+    }
+  } catch {
+    parsed = false;
+  }
+
+  const auth = authorize(request, payload.secret);
   if (auth !== "ok") {
     return authError(auth);
   }
 
-  let payload: RevalidatePayload;
-
-  try {
-    payload = (await request.json()) as RevalidatePayload;
-  } catch {
+  if (!parsed) {
     return NextResponse.json(
       { error: "Invalid JSON body. Expected { \"tags\": [\"...\"] }." },
       { status: 400 },
@@ -89,7 +102,7 @@ export async function GET(request: NextRequest) {
   return revalidate(valid, unknown);
 }
 
-function authorize(request: NextRequest): AuthStatus {
+function authorize(request: NextRequest, bodySecret?: unknown): AuthStatus {
   const expected = process.env.REVALIDATION_SECRET?.trim();
 
   if (!expected) {
@@ -102,7 +115,10 @@ function authorize(request: NextRequest): AuthStatus {
     authorization?.toLowerCase().startsWith("bearer ")
       ? authorization.slice(7).trim()
       : null;
-  const provided = headerSecret || bearer;
+  const provided =
+    headerSecret ||
+    bearer ||
+    (typeof bodySecret === "string" ? bodySecret.trim() : null);
 
   if (!provided) {
     return "unauthorized";

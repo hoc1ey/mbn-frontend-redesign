@@ -8,7 +8,7 @@ import type { RadioStation } from "@/interfaces/radio/interface-radio-station";
 
 export function RadioLiveCard({ station }: { station: RadioStation }) {
   return (
-    <div className="group flex h-full flex-col justify-between rounded-2xl border border-offwhite/10 bg-black/40 p-6 shadow-sm transition-all duration-300 hover:border-[#f51e45] hover:shadow-[0_8px_30px_rgb(245,30,69,0.15)] md:p-8">
+    <div className="group flex h-full flex-col justify-between rounded-2xl border border-offwhite/10 bg-black/40 py-6 px-3 shadow-sm transition-all duration-300 hover:border-[#f51e45] hover:shadow-[0_8px_30px_rgb(245,30,69,0.15)] md:p-8">
       <div>
         <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
           <div className="relative size-32 shrink-0 overflow-hidden rounded-xl border border-offwhite/5 shadow-md">
@@ -40,12 +40,12 @@ export function RadioLiveCard({ station }: { station: RadioStation }) {
           </div>
         </div>
 
-        <p className="font-lato mt-6 text-sm leading-relaxed text-offwhite/60 md:text-base">
+        <p className="font-lato mt-3 text-sm leading-relaxed text-offwhite/60 md:text-base">
           {station.description}
         </p>
       </div>
 
-      <div className="mt-8 border-t border-offwhite/10 pt-6">
+      <div className="mt-3 border-t border-offwhite/10 pt-3">
         <RadioLivePlayer streamUrl={station.streamUrl} title={station.name} />
       </div>
     </div>

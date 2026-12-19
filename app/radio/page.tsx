@@ -67,13 +67,13 @@ export default async function RadioPage() {
         </div>
 
         {mainStation ? (
-          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6 xl:col-span-7">
+          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div>
               <RadioLiveCard station={mainStation} />
             </div>
 
             {secondaryStations.length > 0 ? (
-              <div className="flex flex-col justify-center gap-6 lg:col-span-5 xl:col-span-4">
+              <div className="flex flex-col justify-center gap-6">
                 {secondaryStations.map((station) => (
                   <RadioCardSecundaria key={station.id} station={station} />
                 ))}

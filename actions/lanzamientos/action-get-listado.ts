@@ -87,7 +87,7 @@ function toListado(
 
 async function fetchListado({
   page = 1,
-  limit = 12,
+  limit = 9,
   anio = null,
   tipo = "todos",
   orden = DEFAULT_RELEASE_SORT,

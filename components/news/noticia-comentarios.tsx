@@ -33,7 +33,7 @@ export function NoticiaComentarios({ idNoticia, nodos }: NoticiaComentariosProps
       </div>
 
       {nodos.length > 0 ? (
-        <div className="mt-12">
+        <div className="mt-12 border border-slate-ink/10 bg-white p-4 shadow-sm sm:p-6">
           <ComentarioHilo
             idNoticia={idNoticia}
             nodos={nodos}

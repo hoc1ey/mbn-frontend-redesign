@@ -25,7 +25,10 @@ export function DetalleNoticia({ noticia }: DetalleNoticiaProps) {
     "@type": "NewsArticle",
     headline: noticia.titulo_publicacion,
     description: noticia.seo,
-    image: [noticia.url_foto, ...(noticia.foto_secundaria ? [noticia.foto_secundaria] : [])],
+    image: [
+      noticia.url_foto,
+      ...(noticia.foto_secundaria ? [noticia.foto_secundaria] : []),
+    ],
     datePublished: noticia.fecha_publicacion,
     author: { "@type": "Person", name: noticia.autor },
     publisher: {
@@ -98,10 +101,10 @@ export function DetalleNoticia({ noticia }: DetalleNoticiaProps) {
             </span>
           </div>
 
-          {noticia.foto_secundaria ? (
+          {noticia.url_foto ? (
             <div className="mt-8 overflow-hidden rounded-2xl border border-slate-ink/10 bg-white shadow-md">
               <Image
-                src={noticia.foto_secundaria}
+                src={noticia.url_foto}
                 alt={`Fondo de cabecera — ${noticia.titulo_publicacion}`}
                 width={1280}
                 height={420}
@@ -119,18 +122,20 @@ export function DetalleNoticia({ noticia }: DetalleNoticiaProps) {
           />
         </section>
 
-        <div className="mx-auto mt-10 w-full md:w-3/4">
-          <div className="overflow-hidden rounded-2xl border border-slate-ink/10 bg-white p-2 shadow-md">
-            <Image
-              src={noticia.url_foto}
-              alt={noticia.titulo_publicacion}
-              width={1280}
-              height={720}
-              className="h-auto w-full rounded-xl object-contain"
-              sizes="(max-width: 900px) 100vw, 675px"
-            />
+        {noticia.foto_secundaria ? (
+          <div className="mx-auto mt-10 w-full md:w-3/4">
+            <div className="overflow-hidden rounded-2xl border border-slate-ink/10 bg-white p-2 shadow-md">
+              <Image
+                src={noticia.foto_secundaria}
+                alt={noticia.titulo_publicacion}
+                width={1280}
+                height={720}
+                className="h-auto w-full rounded-xl object-contain"
+                sizes="(max-width: 900px) 100vw, 675px"
+              />
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <NoticiaNavPrevNext
           slugAnterior={noticia.slug_noticia_anterior}

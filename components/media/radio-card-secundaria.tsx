@@ -13,18 +13,18 @@ export function RadioCardSecundaria({ station }: { station: RadioStation }) {
   );
 
   return (
-    <div className="flex flex-col items-center gap-5 rounded-2xl border border-offwhite/10 bg-black/40 p-5 shadow-sm transition-all duration-300 hover:border-gold sm:items-stretch sm:flex-row">
-      <div className="relative size-24 shrink-0 overflow-hidden rounded-xl border border-offwhite/5">
+    <div className="flex flex-row items-center gap-5 rounded-2xl border border-offwhite/10 bg-black/40 p-5 text-center shadow-sm transition-all duration-300 hover:border-gold">
+      <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl border border-offwhite/5 bg-offwhite/5 sm:w-36">
         <Image
           src={station.image}
           alt={station.alt}
           fill
-          sizes="96px"
-          className="object-cover"
+          sizes="144px"
+          className="object-contain"
         />
       </div>
 
-      <div className="flex flex-1 flex-col justify-center text-center sm:text-left">
+      <div className="flex flex-1 flex-col items-center justify-center">
         <h3 className="font-lato text-xl font-bold uppercase tracking-wider text-offwhite">
           {station.name}
         </h3>
@@ -34,7 +34,7 @@ export function RadioCardSecundaria({ station }: { station: RadioStation }) {
           </p>
         )}
 
-        <div className="mt-4">
+        <div className="mt-4 flex w-full justify-center">
           {station.externalUrl ? (
             <a
               href={station.externalUrl}
