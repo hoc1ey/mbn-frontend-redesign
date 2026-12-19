@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { actionGetRadio } from "@/actions/radio/action-get-radio";
+import { PageHeading } from "@/components/common/page-heading";
 import { RadioCardSecundaria } from "@/components/media/radio-card-secundaria";
 import { RadioLiveCard } from "@/components/media/radio-live-card";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -56,14 +57,14 @@ export default async function RadioPage() {
       <SiteNav alwaysSolid />
       <JsonLd data={radioJsonLd} />
 
-      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
         <div className="flex flex-col items-center justify-center border-b border-offwhite/10 pb-8 text-center">
           <span className="font-lato text-sm font-bold uppercase tracking-widest text-[#f51e45]">
             Nuestras Estaciones
           </span>
-          <h1 className="display-xl font-lato mt-2 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl">
+          <PageHeading className="display-xl font-lato mt-2 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl">
             MBN Radio
-          </h1>
+          </PageHeading>
         </div>
 
         {mainStation ? (

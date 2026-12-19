@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { PageHeading } from "@/components/common/page-heading";
+
 interface GalaHeaderProps {
   anio: number;
   titulo: string;
@@ -29,16 +31,16 @@ export function GalaHeader({
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/30" />
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col items-center justify-center border-b border-offwhite/10 px-5 pb-8 pt-32 text-center md:px-10 md:pb-10">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col items-center justify-center border-b border-offwhite/10 px-5 pb-8 pt-12 md:pt-32 text-center md:px-10 md:pb-10">
         <span className="text-sm font-bold uppercase tracking-widest text-[#f51e45] font-lato">
           {eyebrow}
         </span>
-        <h1
+        <PageHeading
           className="display-xl mt-2 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl"
           style={{ WebkitTextStroke: "0.8px currentColor" }}
         >
           {titulo}
-        </h1>
+        </PageHeading>
         {descripcion ? (
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-offwhite/70 md:text-base font-lato">
             {descripcion}

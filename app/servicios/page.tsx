@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { actionGetServicios } from "@/actions/servicios/action-get-servicios";
+import { PageHeading } from "@/components/common/page-heading";
 import { ListadoServicios } from "@/components/services/listado-servicios";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
@@ -55,14 +56,14 @@ export default async function ServiciosPage() {
       <SiteNav alwaysSolid />
       <JsonLd data={itemListJsonLd} />
 
-      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
         <div className="border-b border-slate-ink/15 pb-8">
-          <h1
+          <PageHeading
             className="display-xl mt-2 text-center text-4xl font-bold uppercase tracking-wider text-slate-ink md:text-6xl font-lato"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             Servicios MBN
-          </h1>
+          </PageHeading>
         </div>
 
         <ListadoServicios services={services} />

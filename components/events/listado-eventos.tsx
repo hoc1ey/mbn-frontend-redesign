@@ -1,6 +1,7 @@
 import { actionGetEventos } from "@/actions/eventos/action-get-eventos";
 import { EventCardListado } from "@/components/events/event-card-listado";
 import { PaginacionEventos } from "@/components/events/paginacion-eventos";
+import { PageHeading } from "@/components/common/page-heading";
 import { JsonLd } from "@/components/seo/json-ld";
 import { EVENTS_ITEMS_PER_PAGE } from "@/consts/events/const-limits";
 import { SITE_URL } from "@/consts/site/const-site";
@@ -49,14 +50,14 @@ export async function ListadoEventos({ searchParams }: ListadoEventosProps) {
 
   return (
     <>
-      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
         <div className="border-b border-slate-ink/15 pb-8">
-          <h1
+          <PageHeading
             className="display-xl mt-2 text-center font-lato text-4xl font-bold uppercase tracking-wider text-slate-ink md:text-6xl"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             Eventos MBN
-          </h1>
+          </PageHeading>
         </div>
 
         {currentEvents.length > 0 ? (

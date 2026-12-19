@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { BrandLogoCard } from "@/components/about/brand-logo-card";
+import { PageHeading } from "@/components/common/page-heading";
 import { SITE_URL } from "@/consts/site/const-site";
 import type { QuienesSomosData } from "@/interfaces/quienes-somos/interface-quienes-somos";
 
@@ -22,9 +23,9 @@ export function QuienesSomos({ data }: QuienesSomosProps) {
           Trayectoria &amp; Cultura
         </span>
 
-        <h1 className="display-xl font-lato mt-2 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl lg:text-7xl">
+        <PageHeading className="display-xl font-lato mt-2 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl lg:text-7xl">
           {data.titulo || "Quienes Somos"}
-        </h1>
+        </PageHeading>
 
         {data.seo_descripcion ? (
           <p className="font-lato mt-6 text-sm leading-relaxed text-offwhite/70 md:text-base">

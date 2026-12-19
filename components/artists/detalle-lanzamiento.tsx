@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { ArtistaBiografia } from "@/components/artists/artista-biografia";
 import { ArtistaRedes } from "@/components/artists/artista-redes";
+import { PageHeading } from "@/components/common/page-heading";
 import { SongPlayer } from "@/components/common/song-player";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
@@ -65,9 +66,9 @@ export function DetalleLanzamiento({ artist }: DetalleLanzamientoProps) {
               {year ? ` · ${year}` : ""}
             </span>
 
-            <h1 className="display-xl mt-1 text-3xl font-bold uppercase tracking-wide text-white md:text-5xl lg:text-5xl leading-none font-lato">
+            <PageHeading className="display-xl mt-1 text-3xl font-bold uppercase tracking-wide text-white md:text-5xl lg:text-5xl leading-none font-lato">
               {artist.nombre}
-            </h1>
+            </PageHeading>
 
             <h2 className="eyebrow mt-3 text-base font-semibold tracking-wider text-gold font-lato">
               {artist.cancion}

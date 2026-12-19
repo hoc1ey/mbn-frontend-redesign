@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
+import { PageHeading } from "@/components/common/page-heading";
 import { ProyectoCard } from "@/components/projects/proyecto-card";
 import type { ProjectItem } from "@/interfaces/projects/interface-project";
 
@@ -48,9 +49,9 @@ export function ProyectosTabs({
   return (
     <>
       <div className="flex flex-col gap-6 border-b border-offwhite/10 pb-6 md:flex-row md:items-end md:justify-between">
-        <h1 className="display-xl font-lato mt-2 text-4xl uppercase tracking-wider text-offwhite md:text-6xl">
+        <PageHeading className="display-xl font-lato mt-2 text-4xl uppercase tracking-wider text-offwhite md:text-6xl">
           Proyectos
-        </h1>
+        </PageHeading>
 
         <div className="flex items-center gap-2 rounded-full border border-offwhite/15 bg-surface-dark/80 p-1.5 backdrop-blur-md">
           <button

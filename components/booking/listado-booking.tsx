@@ -2,6 +2,7 @@ import { BookingCard } from "@/components/booking/booking-card";
 import { BuscadorBooking } from "@/components/booking/buscador-booking";
 import { FiltroGeneros } from "@/components/booking/filtro-generos";
 import { PaginacionBooking } from "@/components/booking/paginacion-booking";
+import { PageHeading } from "@/components/common/page-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -56,14 +57,14 @@ export async function ListadoBooking({ searchParams }: ListadoBookingProps) {
     <div className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite">
       <SiteNav />
 
-      <main className="mx-auto w-full max-w-[1400px] px-5 pb-16 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1400px] px-5 pb-16 pt-8 md:px-10 md:pt-12">
         <div className="flex flex-col gap-6 border-b border-offwhite/10 pb-6 md:flex-row md:items-end md:justify-between">
-          <h1
+          <PageHeading
             className="mt-2 font-lato text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             Booking MBN
-          </h1>
+          </PageHeading>
 
           <div className="flex flex-wrap items-center gap-3">
             <BuscadorBooking currentBusqueda={busqueda} currentGenero={genero} />

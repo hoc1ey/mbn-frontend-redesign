@@ -3,7 +3,7 @@ const SKELETON_BASE = "animate-pulse rounded-md bg-offwhite/10";
 export function BookingDetalleSkeleton() {
   return (
     <div aria-hidden className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite">
-      <div className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-28 md:px-10 md:pt-10">
+      <div className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-8 md:px-10 md:pt-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className={`${SKELETON_BASE} aspect-square lg:col-span-5`} />
 

@@ -9,6 +9,7 @@ import {
   buildYearItemsFromGala,
 } from "@/components/awards/awards-gallery";
 import { FiltroAnios } from "@/components/awards/filtro-anios";
+import { PageHeading } from "@/components/common/page-heading";
 import { AWARDS_EXTERNAL_GALLERY_URL } from "@/consts/awards/const-awards";
 import { SITE_URL } from "@/consts/site/const-site";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -60,17 +61,17 @@ export async function AwardsHub({ searchParams }: AwardsHubProps) {
     <div className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite selection:bg-[#f51e45] selection:text-white">
       <SiteNav alwaysSolid />
 
-      <main className="mx-auto w-full max-w-[1400px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1400px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
         <div className="items-center flex flex-col justify-center border-b border-offwhite/10 pb-8 text-center">
           <span className="text-sm font-bold uppercase tracking-widest text-[#f51e45] font-lato">
             Galardón Oficial
           </span>
-          <h1
+          <PageHeading
             className="display-xl mt-2 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             Mis Bandas Nacionales Awards
-          </h1>
+          </PageHeading>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-offwhite/70 md:text-base font-lato">
             Revive los mejores momentos de las premiaciones de MBN.
           </p>

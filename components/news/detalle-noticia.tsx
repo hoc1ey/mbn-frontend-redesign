@@ -4,6 +4,7 @@ import { LuCalendarDays, LuMessageSquare, LuUserRound } from "react-icons/lu";
 
 import { NoticiaComentarios } from "@/components/news/noticia-comentarios";
 import { NoticiaNavPrevNext } from "@/components/news/noticia-nav-prev-next";
+import { PageHeading } from "@/components/common/page-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -66,7 +67,7 @@ export function DetalleNoticia({ noticia }: DetalleNoticiaProps) {
     <div className="flex min-h-screen flex-col justify-between bg-offwhite text-slate-ink">
       <SiteNav alwaysSolid />
 
-      <main className="mx-auto w-full max-w-[900px] px-5 pb-20 pt-28 md:px-8 md:pt-10">
+      <main className="mx-auto w-full max-w-[900px] px-5 pb-20 pt-8 md:px-8 md:pt-10">
         <section className="text-center">
           <Link
             href="/news"
@@ -75,12 +76,12 @@ export function DetalleNoticia({ noticia }: DetalleNoticiaProps) {
             MBN News
           </Link>
 
-          <h1
+          <PageHeading
             className="display-xl mt-4 font-lato text-3xl font-bold uppercase leading-[1.1] tracking-wider text-slate-ink sm:text-4xl md:text-5xl"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             {noticia.titulo_publicacion}
-          </h1>
+          </PageHeading>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-b border-slate-ink/10 pb-6 text-xs font-medium text-slate-ink/65 font-lato">
             <span className="flex items-center gap-1.5">

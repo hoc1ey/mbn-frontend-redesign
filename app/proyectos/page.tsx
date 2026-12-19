@@ -82,7 +82,7 @@ export default async function ProyectosPage() {
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      <main className="mx-auto w-full max-w-[1400px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1400px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
         <ProyectosTabs
           culturalProjects={culturalProjects}
           socialProjects={socialProjects}

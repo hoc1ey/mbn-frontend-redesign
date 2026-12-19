@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LuHeadphones, LuMapPin, LuTag } from "react-icons/lu";
 
 import { CtaWhatsapp } from "@/components/booking/cta-whatsapp";
+import { PageHeading } from "@/components/common/page-heading";
 import { SongPlayer } from "@/components/common/song-player";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
@@ -71,7 +72,7 @@ export function DetalleBooking({ booking }: DetalleBookingProps) {
     <div className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite">
       <SiteNav alwaysSolid />
 
-      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-28 md:px-10 md:pt-10">
+      <main className="mx-auto w-full max-w-[1300px] px-5 pb-20 pt-8 md:px-10 md:pt-10">
         {/* Fila 1: Imagen + Datos y Reproductores */}
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
@@ -107,9 +108,9 @@ export function DetalleBooking({ booking }: DetalleBookingProps) {
                 )}
               </div>
 
-              <h1 className="display-xl mt-3 font-lato text-4xl font-bold uppercase leading-none tracking-wider text-offwhite md:text-6xl lg:text-7xl">
+              <PageHeading className="display-xl mt-3 font-lato text-4xl font-bold uppercase leading-none tracking-wider text-offwhite md:text-6xl lg:text-7xl">
                 {booking.nombre}
-              </h1>
+              </PageHeading>
 
               <div className="mt-6 flex items-center gap-2 border-b border-offwhite/10 pb-3">
                 <LuHeadphones className="size-4 text-[#f51e45]" />

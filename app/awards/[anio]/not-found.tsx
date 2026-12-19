@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PageHeading } from "@/components/common/page-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 
@@ -8,10 +9,10 @@ export default function GalaNotFound() {
     <div className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite">
       <SiteNav alwaysSolid />
 
-      <main className="mx-auto w-full max-w-[900px] px-5 pb-20 pt-36 text-center">
-        <h1 className="display-xl text-3xl font-bold uppercase tracking-wider text-offwhite md:text-5xl">
+      <main className="mx-auto w-full max-w-[900px] px-5 pb-20 pt-12 md:pt-36 text-center">
+        <PageHeading className="display-xl text-3xl font-bold uppercase tracking-wider text-offwhite md:text-5xl">
           Gala no encontrada
-        </h1>
+        </PageHeading>
         <p className="mt-3 font-lato text-sm text-offwhite/60">
           La edición de MBN Awards que buscas no existe o no está activa.
         </p>

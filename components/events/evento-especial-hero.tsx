@@ -1,5 +1,6 @@
 import { LuCalendarDays, LuMapPin } from "react-icons/lu";
 
+import { PageHeading } from "@/components/common/page-heading";
 import type { SpecialEventItem } from "@/interfaces/events/interface-event";
 
 interface EventoEspecialHeroProps {
@@ -13,9 +14,9 @@ export function EventoEspecialHero({ event }: EventoEspecialHeroProps) {
         {event.tag}
       </p>
 
-      <h1 className="display-xl mt-2 text-5xl font-bold uppercase tracking-wider text-offwhite drop-shadow-md md:text-7xl lg:text-8xl">
+      <PageHeading className="display-xl mt-2 text-5xl font-bold uppercase tracking-wider text-offwhite drop-shadow-md md:text-7xl lg:text-8xl">
         {event.title}
-      </h1>
+      </PageHeading>
 
       {event.date || event.location ? (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4 font-lato text-xs font-semibold text-offwhite/80 md:text-sm">

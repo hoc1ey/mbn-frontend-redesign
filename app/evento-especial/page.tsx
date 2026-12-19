@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import { actionGetEventoEspecial } from "@/actions/inicio/action-get-evento-especial";
+import { PageHeading } from "@/components/common/page-heading";
 import { EventoEspecialCollage } from "@/components/events/evento-especial-collage";
 import { EventoEspecialHero } from "@/components/events/evento-especial-hero";
 import { EventoEspecialMainImage } from "@/components/events/evento-especial-main-image";
@@ -62,13 +63,13 @@ export default async function EventoEspecialPage() {
       <div className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite selection:bg-[#f51e45] selection:text-white">
         <SiteNav alwaysSolid />
 
-        <main className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center px-5 pb-20 pt-32 text-center md:px-10">
+        <main className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center px-5 pb-20 pt-12 md:pt-32 text-center md:px-10">
           <span className="eyebrow text-[10px] font-bold uppercase tracking-widest text-gold">
             Evento Especial
           </span>
-          <h1 className="display-xl mt-3 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl">
+          <PageHeading className="display-xl mt-3 text-4xl font-bold uppercase tracking-wider text-offwhite md:text-6xl">
             Próximamente
-          </h1>
+          </PageHeading>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-offwhite/70 md:text-base font-lato">
             Actualmente no existe ningún evento especial activo. Vuelve pronto para
             conocer nuestras próximas experiencias.
@@ -115,7 +116,7 @@ export default async function EventoEspecialPage() {
     <div className="flex min-h-screen flex-col justify-between bg-obsidian text-offwhite selection:bg-[#f51e45] selection:text-white">
       <SiteNav alwaysSolid />
 
-      <main className="mx-auto w-full max-w-[1200px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+      <main className="mx-auto w-full max-w-[1200px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
         <EventoEspecialHero event={event} />
         <EventoEspecialMainImage event={event} />
 

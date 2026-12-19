@@ -1,6 +1,6 @@
 export function AwardsSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-5 pb-20 pt-28 md:px-10 md:pt-12">
+    <div className="mx-auto w-full max-w-[1400px] px-5 pb-20 pt-8 md:px-10 md:pt-12">
       <div className="flex flex-col items-center border-b border-offwhite/10 pb-8">
         <div className="h-4 w-32 animate-pulse rounded bg-offwhite/10" />
         <div className="h-12 w-80 animate-pulse rounded bg-offwhite/10 font-lato md:h-16" />

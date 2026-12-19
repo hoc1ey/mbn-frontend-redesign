@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { RegistroMedioForm } from "@/components/media/registro-medio-form";
+import { PageHeading } from "@/components/common/page-heading";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNav } from "@/components/layout/site-nav";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -70,14 +71,14 @@ export default function MediosRegistroPage() {
     <div className="flex min-h-screen flex-col justify-between bg-[#fafafa] text-slate-ink">
       <SiteNav alwaysSolid />
 
-      <main className="mx-auto w-full max-w-[1000px] px-5 pb-20 pt-28 md:px-10 md:pt-15">
+      <main className="mx-auto w-full max-w-[1000px] px-5 pb-20 pt-8 md:px-10 md:pt-15">
         <div className="text-center font-lato">
-          <h1
+          <PageHeading
             className="text-4xl tracking-tight text-slate-ink sm:text-5xl md:text-6xl font-lato font-semibold"
             style={{ WebkitTextStroke: "0.8px currentColor" }}
           >
             Registro de <span className="text-[#f51e45]">medios</span>
-          </h1>
+          </PageHeading>
           <p className="mt-3 text-sm text-slate-ink/65 md:text-base">
             Forma parte de la red de medios MBN y comparte tu contenido con nuestra audiencia
           </p>
